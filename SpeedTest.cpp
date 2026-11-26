@@ -1,5 +1,3 @@
-// This file contains the speed analysis functions declared in SpeedTest.h
-// (the splitFile template is in the header itself).
 #include "SpeedTest.h"
 
 #include <deque>
@@ -30,7 +28,6 @@ std::string outputName(const std::string& fileName, const std::string& suffix) {
     return fileName.substr(0, dot) + suffix + fileName.substr(dot);
 }
 
-// This function picks the container type that matches the given name.
 static Timings splitFileWith(const std::string& container, const std::string& fileName, Method method) {
     if (container == "list")
         return splitFile<std::list<Person>>(fileName, method);
@@ -39,7 +36,6 @@ static Timings splitFileWith(const std::string& container, const std::string& fi
     return splitFile<std::vector<Person>>(fileName, method);
 }
 
-// This structure is one row of the result table.
 struct Row {
     std::string container;
     std::string fileName;
@@ -50,7 +46,6 @@ void runSpeedTest(const std::vector<std::string>& fileNames, Method method,
                   const std::vector<std::string>& containers) {
     std::vector<Row> rows;
 
-    // Every file is processed with every container, one after another.
     for (const std::string& fileName : fileNames) {
         for (const std::string& container : containers) {
             std::cout << "Processing " << fileName << " with std::" << container << " ..." << std::endl;
@@ -58,7 +53,7 @@ void runSpeedTest(const std::vector<std::string>& fileNames, Method method,
                 rows.push_back({container, fileName, splitFileWith(container, fileName, method)});
             } catch (const FileError& error) {
                 std::cout << "  File error: " << error.what() << " - skipped.\n";
-                break; // the other containers would fail on this file too
+                break;
             } catch (const DataError& error) {
                 std::cout << "  Data error: " << error.what() << " - skipped.\n";
                 break;

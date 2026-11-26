@@ -1,5 +1,3 @@
-// This file contains the menu of the program. The real work is done by the
-// functions and classes declared in the header files included below.
 #include <algorithm>
 #include <iostream>
 #include <new>
@@ -13,14 +11,12 @@
 #include "SpeedTest.h"
 #include "Students.h"
 
-// This function reads a file and prints both final grades of every student.
 void showFile(const std::string& fileName) {
     std::vector<Person> students = readStudentsFromFile<std::vector<Person>>(fileName);
     sortByName(students);
     printBothFinals(students);
 }
 
-// This function returns the names of the five generated test files.
 std::vector<std::string> testFileNames() {
     std::vector<std::string> names;
     for (int size : TEST_SIZES)
@@ -28,7 +24,6 @@ std::vector<std::string> testFileNames() {
     return names;
 }
 
-// This function shows the menu and does what the user chooses.
 void runMenu() {
     std::cout << "What do you want to do?\n"
               << "  1 - type the results in\n"
@@ -88,13 +83,6 @@ void runMenu() {
     printFinals(students, method);
 }
 
-// This is where the program starts.
-// Usage: ./grades                  - menu
-//        ./grades <file>           - read a file and print both final grades
-//        ./grades generate         - generate the five test data files
-//        ./grades test [vector|list|deque] [files...]
-//                                  - speed test (default: all three containers
-//                                    on the five generated files)
 int main(int argc, char* argv[]) {
     try {
         const std::vector<std::string> args(argv + 1, argv + argc);
@@ -104,7 +92,6 @@ int main(int argc, char* argv[]) {
         } else if (args[0] == "generate") {
             generateTestFiles(5);
         } else if (args[0] == "test") {
-            // The word after "test" may name one container; the rest are files.
             std::vector<std::string> files(args.begin() + 1, args.end());
             std::vector<std::string> containers = CONTAINERS;
             if (!files.empty() && std::find(CONTAINERS.begin(), CONTAINERS.end(), files[0]) != CONTAINERS.end()) {
