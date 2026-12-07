@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "Files.h"
+#include "Split.h"
 #include "Student.h"
 #include "Timer.h"
 
@@ -34,7 +35,7 @@ void printTimes(std::string container, int studentCount, double readTime, double
               << std::setw(10) << totalTime << "\n";
 }
 
-void testVector(int studentCount, bool useMedian) {
+void testVector(int studentCount, int strategy, bool useMedian) {
     std::string number = std::to_string(studentCount);
     Timer totalTimer;
     Timer timer;
@@ -53,18 +54,28 @@ void testVector(int studentCount, bool useMedian) {
     timer.reset();
     std::vector<Student> passed;
     std::vector<Student> failed;
-    splitStudents(students, passed, failed);
+    if (strategy == 1) {
+        splitStrategy1(students, passed, failed);
+    } else if (strategy == 2) {
+        splitStrategy2(students, failed);
+    } else {
+        splitWithAlgorithms(students, failed);
+    }
     double splitTime = timer.elapsed();
 
     timer.reset();
-    writeFile("passed" + number + ".txt", passed);
+    if (strategy == 1) {
+        writeFile("passed" + number + ".txt", passed);
+    } else {
+        writeFile("passed" + number + ".txt", students);
+    }
     writeFile("failed" + number + ".txt", failed);
     double writeTime = timer.elapsed();
 
     printTimes("vector", studentCount, readTime, sortTime, splitTime, writeTime, totalTimer.elapsed());
 }
 
-void testList(int studentCount, bool useMedian) {
+void testList(int studentCount, int strategy, bool useMedian) {
     std::string number = std::to_string(studentCount);
     Timer totalTimer;
     Timer timer;
@@ -83,18 +94,28 @@ void testList(int studentCount, bool useMedian) {
     timer.reset();
     std::list<Student> passed;
     std::list<Student> failed;
-    splitStudents(students, passed, failed);
+    if (strategy == 1) {
+        splitStrategy1(students, passed, failed);
+    } else if (strategy == 2) {
+        splitStrategy2(students, failed);
+    } else {
+        splitWithAlgorithms(students, failed);
+    }
     double splitTime = timer.elapsed();
 
     timer.reset();
-    writeFile("passed" + number + ".txt", passed);
+    if (strategy == 1) {
+        writeFile("passed" + number + ".txt", passed);
+    } else {
+        writeFile("passed" + number + ".txt", students);
+    }
     writeFile("failed" + number + ".txt", failed);
     double writeTime = timer.elapsed();
 
     printTimes("list", studentCount, readTime, sortTime, splitTime, writeTime, totalTimer.elapsed());
 }
 
-void testDeque(int studentCount, bool useMedian) {
+void testDeque(int studentCount, int strategy, bool useMedian) {
     std::string number = std::to_string(studentCount);
     Timer totalTimer;
     Timer timer;
@@ -113,19 +134,33 @@ void testDeque(int studentCount, bool useMedian) {
     timer.reset();
     std::deque<Student> passed;
     std::deque<Student> failed;
-    splitStudents(students, passed, failed);
+    if (strategy == 1) {
+        splitStrategy1(students, passed, failed);
+    } else if (strategy == 2) {
+        splitStrategy2(students, failed);
+    } else {
+        splitWithAlgorithms(students, failed);
+    }
     double splitTime = timer.elapsed();
 
     timer.reset();
-    writeFile("passed" + number + ".txt", passed);
+    if (strategy == 1) {
+        writeFile("passed" + number + ".txt", passed);
+    } else {
+        writeFile("passed" + number + ".txt", students);
+    }
     writeFile("failed" + number + ".txt", failed);
     double writeTime = timer.elapsed();
 
     printTimes("deque", studentCount, readTime, sortTime, splitTime, writeTime, totalTimer.elapsed());
 }
 
-void runSpeedTest(int containerChoice, bool useMedian) {
-    std::cout << "\nTime in seconds:\n";
+void runSpeedTest(int containerChoice, int strategy, bool useMedian) {
+    std::cout << "\nStrategy " << strategy;
+    if (strategy == 3) {
+        std::cout << " (strategy 2 with <algorithm>)";
+    }
+    std::cout << ", time in seconds:\n";
     std::cout << std::left << std::setw(10) << "Container"
               << std::right << std::setw(10) << "Students" << std::setw(10) << "Read"
               << std::setw(10) << "Sort" << std::setw(10) << "Split"
@@ -134,13 +169,13 @@ void runSpeedTest(int containerChoice, bool useMedian) {
     for (int size : SIZES) {
         try {
             if (containerChoice == 1 || containerChoice == 4) {
-                testVector(size, useMedian);
+                testVector(size, strategy, useMedian);
             }
             if (containerChoice == 2 || containerChoice == 4) {
-                testList(size, useMedian);
+                testList(size, strategy, useMedian);
             }
             if (containerChoice == 3 || containerChoice == 4) {
-                testDeque(size, useMedian);
+                testDeque(size, strategy, useMedian);
             }
         } catch (const std::runtime_error& e) {
             std::cout << "Error: " << e.what() << "\n";

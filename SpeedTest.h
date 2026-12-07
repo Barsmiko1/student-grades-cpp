@@ -4,9 +4,9 @@
 #include <string>
 
 void generateTestFiles(int homeworkCount);
-void testVector(int studentCount, bool useMedian);
-void testList(int studentCount, bool useMedian);
-void testDeque(int studentCount, bool useMedian);
-void runSpeedTest(int containerChoice, bool useMedian);
+void testVector(int studentCount, int strategy, bool useMedian);
+void testList(int studentCount, int strategy, bool useMedian);
+void testDeque(int studentCount, int strategy, bool useMedian);
+void runSpeedTest(int containerChoice, int strategy, bool useMedian);
 
 #endif

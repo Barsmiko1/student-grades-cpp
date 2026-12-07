@@ -57,7 +57,14 @@ int main() {
                 std::cout << "  3 - std::deque\n";
                 std::cout << "  4 - all three\n";
                 int containerChoice = readNumber("Your choice: ", 1, 4);
-                runSpeedTest(containerChoice, askUseMedian());
+
+                std::cout << "\nHow to split the students?\n";
+                std::cout << "  1 - strategy 1: copy into two new containers (passed and failed)\n";
+                std::cout << "  2 - strategy 2: move failed students out of the students container\n";
+                std::cout << "  3 - strategy 2 written with <algorithm> functions\n";
+                int strategy = readNumber("Your choice: ", 1, 3);
+
+                runSpeedTest(containerChoice, strategy, askUseMedian());
             }
         } catch (const std::runtime_error& e) {
             std::cout << "Error: " << e.what() << "\n\n";

@@ -1,6 +1,7 @@
 grades
 *.o
 .DS_Store
+build/
 test*.txt
 passed*.txt
 failed*.txt
