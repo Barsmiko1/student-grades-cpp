@@ -51,7 +51,13 @@ int main() {
                 int homeworkCount = readNumber("How many homework marks should each student get? ", 1, 20);
                 generateTestFiles(homeworkCount);
             } else if (choice == 5) {
-                runSpeedTest(askUseMedian());
+                std::cout << "\nWhich container should hold the students?\n";
+                std::cout << "  1 - std::vector\n";
+                std::cout << "  2 - std::list\n";
+                std::cout << "  3 - std::deque\n";
+                std::cout << "  4 - all three\n";
+                int containerChoice = readNumber("Your choice: ", 1, 4);
+                runSpeedTest(containerChoice, askUseMedian());
             }
         } catch (const std::runtime_error& e) {
             std::cout << "Error: " << e.what() << "\n\n";
