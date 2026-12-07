@@ -50,6 +50,9 @@ What do you want to do?
    4. writes the groups to `passedN.txt` and `failedN.txt`;
    5. prints how many seconds every step took.
 
+   First the program asks which container should hold the students:
+   `std::vector`, `std::list`, `std::deque` or all three.
+
 ## Exception handling
 
 - a file that cannot be opened or created throws `std::runtime_error`;
@@ -62,7 +65,7 @@ What do you want to do?
 The errors are caught with `try` / `catch` in `main.cpp`, `Input.cpp` and
 `SpeedTest.cpp`, so the program prints a message instead of crashing.
 
-## Speed analysis
+## Speed analysis (v0.2)
 
 Five test files, 5 homework marks per student, final grade by average,
 `std::vector`. Time in seconds:
@@ -86,13 +89,50 @@ What the numbers show:
 - reading the file is the slowest step (more than half of the time),
   because every line has to be turned from text into numbers.
 
+## Speed analysis of the containers (v0.25)
+
+The same five files and the same steps with `std::vector`, `std::list`
+and `std::deque`. Time in seconds:
+
+Total time:
+
+| Students   | vector | list   | deque  |
+|-----------:|-------:|-------:|-------:|
+| 1 000      | 0.002  | 0.001  | 0.001  |
+| 10 000     | 0.013  | 0.010  | 0.010  |
+| 100 000    | 0.112  | 0.103  | 0.102  |
+| 1 000 000  | 1.133  | 1.369  | 1.005  |
+| 10 000 000 | 13.481 | 20.343 | 12.039 |
+
+Every step for 10 000 000 students:
+
+| Container | Read  | Sort  | Split | Write | Total  |
+|-----------|------:|------:|------:|------:|-------:|
+| vector    | 8.714 | 1.394 | 1.471 | 1.903 | 13.481 |
+| list      | 7.601 | 7.415 | 3.412 | 1.914 | 20.343 |
+| deque     | 7.595 | 1.297 | 1.073 | 2.074 | 12.039 |
+
+What the numbers show:
+
+- reading and writing take about the same time with every container,
+  because that time is spent working with the files;
+- for small files all three containers are almost the same;
+- `std::list` is the slowest for big files: sorting takes about 5 times
+  longer. A list keeps every student in a separate place in memory, so the
+  computer has to jump around the memory a lot. A list also cannot use
+  `std::sort`, so it uses its own `list.sort()`;
+- `std::deque` is a little faster than `std::vector` when adding students,
+  because a vector sometimes has to move all its students to a bigger
+  place in memory, and a deque only adds a new block.
+
 ## Files
 
 - `Student.h`, `Student.cpp` - the `Student` class
 - `Timer.h`, `Timer.cpp` - the `Timer` class that measures time
 - `Input.h`, `Input.cpp` - keyboard input and printing to the screen
 - `Files.h`, `Files.cpp` - generating, reading, sorting, splitting and writing
-- `SpeedTest.h`, `SpeedTest.cpp` - the speed test
+  (one version of every function for `vector`, `list` and `deque`)
+- `SpeedTest.h`, `SpeedTest.cpp` - the speed test for each container
 - `main.cpp` - the menu
 - `Students.txt` - example data file
 
@@ -101,3 +141,5 @@ What the numbers show:
 - **v0.1** - `Student` class, input by hand, random marks or from a file.
 - **v0.2** - code split into `.h` and `.cpp` files, exception handling,
   test file generation, passed / failed split, speed analysis.
+- **v0.25** - the same program with `std::vector`, `std::list` and
+  `std::deque`, speed comparison of the three containers.
