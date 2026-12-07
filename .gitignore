@@ -1,3 +1,6 @@
 grades
 *.o
 .DS_Store
+test*.txt
+passed*.txt
+failed*.txt
