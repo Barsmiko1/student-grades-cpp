@@ -1,0 +1,3 @@
+grades
+*.o
+.DS_Store
